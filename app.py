@@ -14,7 +14,7 @@ import focal_pipeline as focal
 
 
 ROOT = Path(__file__).parent
-DATA_DIR = Path(os.getenv("MOD_VEHICLE_DATA_DIR", r"F:\MOD_vehicle\raw_data"))
+DATA_DIR = Path(os.getenv("MOD_VEHICLE_DATA_DIR", str(ROOT / "data" / "raw_data")))
 MAX_UPLOAD_FILE_BYTES = 16 * 1024 * 1024
 MAX_UPLOAD_TOTAL_BYTES = 24 * 1024 * 1024
 MODEL_PATH = focal.MODEL_PATH
@@ -28,6 +28,8 @@ st.markdown("""
 :root{--blue:#3569ce;--ink:#20344f;--muted:#71839a;--line:#dce5f0;--pale:#eef4fb;--green:#27976b}
 html,body,[class*="css"]{font-family:'DM Sans',sans-serif;color:var(--ink)}
 .stApp{background:#f6f8fb}.block-container{max-width:1500px;padding-top:1rem;padding-bottom:2rem}
+/* Remove Streamlit's fixed top header/toolbar so the app content starts at the top. */
+[data-testid="stHeader"],[data-testid="stToolbar"]{display:none!important;height:0!important}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 20px;border-bottom:1px solid #e1e8f1;margin-bottom:24px}
 .brand{font-size:23px;font-weight:800;letter-spacing:-.5px}.brand b{color:var(--blue)}.brand-mark{display:inline-flex;width:43px;height:43px;border:2px solid #e4edf9;border-radius:50%;align-items:center;justify-content:center;color:var(--blue);margin-right:12px;font-size:22px}
 .user{color:var(--muted);font-size:13px}.hero{padding:0 6px 18px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.7px;color:var(--blue);text-transform:uppercase}.title{font-size:28px;letter-spacing:-.8px;font-weight:800;margin:3px 0}.subtitle{font-size:13px;color:var(--muted)}

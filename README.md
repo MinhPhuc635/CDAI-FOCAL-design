@@ -43,13 +43,13 @@ FOCAL splits the signals into two-second windows for inference. The current Rend
 
 ## Run the app locally
 
-Install the Python version required by `requirements.txt`. In PowerShell, run:
+Install Python and the packages in `requirements.txt`. In PowerShell, run these commands from the project folder (using `python -m` also works when the Scripts folder is not on `PATH`):
 
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
 Open the local address printed by Streamlit, usually `http://localhost:8501`.
@@ -109,7 +109,7 @@ uvicorn api:app --host 0.0.0.0 --port $PORT
 
 The first health check should return `checkpoint_ready: true`. If it returns `false`, make sure `models/vehicle_focal.pt` and `models/labels.json` are included in the service image before deploying.
 
-To train the model again from a downloaded dataset, set the environment variable to the dataset's `raw_data` directory and run `train_focal.py`. For example:
+To train the model again from a downloaded dataset, set the environment variable to the dataset's `raw_data` directory and run `train_focal.py`. Without that variable, training looks for `data/raw_data` inside the project folder. For example:
 
 ```powershell
 $env:MOD_VEHICLE_DATA_DIR='F:\MOD_vehicle\raw_data'

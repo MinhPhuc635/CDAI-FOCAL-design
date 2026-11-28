@@ -45,7 +45,7 @@ def main() -> None:
     model_path = ROOT / "models" / "vehicle_focal.pt"
     metrics_path = ROOT / "models" / "model_metrics.json"
     env = os.environ.copy()
-    env.setdefault("MOD_VEHICLE_DATA_DIR", r"F:\MOD_vehicle\raw_data")
+    env.setdefault("MOD_VEHICLE_DATA_DIR", str(ROOT / "data" / "raw_data"))
     dataset_root = Path(env["MOD_VEHICLE_DATA_DIR"]).resolve()
     try:
         current_metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
